@@ -1,22 +1,58 @@
-# README - This template should be updated
+# Analyzing Mobility with Mapbox Data
 
-This is DIME Analytics template `README.md`. You should update the information in this README to reflect your project.
+Materials for the hands-on training **"Analyzing Mobility Using Mapbox Data"** (December 3, 2026), part of the *Measuring and Analysing Mobility* sessions by the World Bank's ieConnect for Impact program.
 
-This is an excellent place to document what are the prerequisites to run this code and which files in this repository you should run your code from. 
+The training shows how to collect and analyze two types of mobility data from [Mapbox](https://www.mapbox.com/):
 
-Here are examples of great READMEs that you can draw inspiration from.
-These READMES as all for public repositories (as we otherwise could not link to them), 
-and private repository might not need as much details describing the project to the public.
-Instead, it is important that they link to project protocols
-and clearly documents how a new project member would start using the content in this repository.
+1. **Origin–destination (O-D) travel times** ([Directions API](https://docs.mapbox.com/api/navigation/directions/)): travel time, distance and route between locations, under live traffic or for a future departure time.
+2. **Traffic levels** ([Mapbox Traffic tileset](https://docs.mapbox.com/data/tilesets/reference/mapbox-traffic-v1/)): live congestion levels for every road segment in an area.
 
-* https://github.com/worldbank/KePSIE-MIS-Web - this README explains all the usages of this code in great detail
-* https://github.com/worldbank/rio-safe-space - this README is shorter but links to pages with more detailed information
-* https://github.com/worldbank/covid-mobile-data - this README links to more detailed installation guides, and instead focus on the indicator this code generates
-* https://github.com/worldbank/ietoolkit - this README explains how to install the toolkit and describes how the public can contribute to this open source tool
-* https://github.com/social-science-data-editors/template_README/blob/releases/README.md - this is a template README for replication packages
+It also shows how to combine the two. The example city is **Nairobi, Kenya**. (The presentation slides use Brooklyn, New York.)
 
-For a guide on how to format text in `.md` (markdown) files, see [this getting started](https://www.markdownguide.org/getting-started/) guide or [this cheat sheet](https://www.markdownguide.org/cheat-sheet/).
+## Tutorials
 
-### .gitignore
-In addition to this template README, this repo is also created with a DIME Analytic's template `.gitignore` file. Read more about this template and why ignore files are needed [here](https://github.com/worldbank/dime-github-trainings/tree/master/GitHub-resources/DIME-GitHub-Templates).
+Both tutorials do the same steps — pick your language:
+
+| Language | Tutorial |
+|---|---|
+| R | [R/mapbox_tutorial_r.md](R/mapbox_tutorial_r.md) |
+| Python | [python/mapbox_tutorial_python.md](python/mapbox_tutorial_python.md) |
+
+Each tutorial covers:
+
+1. About Mapbox (data, costs)
+2. Setup: getting and storing a token, loading packages
+3. O-D travel times: live traffic, different O-D pairs, different departure times, computing speeds
+4. Traffic levels: extracting congestion for a city boundary, mapping, and example analyses
+5. Combining O-D travel times and traffic levels
+6. **Exercise**: apply everything to a city of your choice
+
+The code is shown in full so you can copy and paste it into RStudio, Jupyter, VS Code, or any other editor.
+
+## Requirements
+
+- A **Mapbox access token** (free account at [account.mapbox.com](https://account.mapbox.com/); the free tier covers everything in this training).
+- **R**: `httr2`, `dplyr`, `purrr`, `tidyr`, `ggplot2`, `sf`, `mapboxapi`, `geodata`
+- **Python**: `requests`, `pandas`, `geopandas`, `shapely`, `matplotlib`, `mercantile`, `mapbox-vector-tile`
+
+Familiarity with R or Python is assumed.
+
+## Repository structure
+
+```
+R/
+  mapbox_tutorial_r.Rmd        # R tutorial source
+  mapbox_tutorial_r.md         # R tutorial with outputs (read this on GitHub)
+  figures/
+python/
+  mapbox_tutorial_python.src.md  # Python tutorial source
+  mapbox_tutorial_python.md      # Python tutorial with outputs (read this on GitHub)
+  figures/
+_build/                          # scripts that run the tutorials and render outputs
+```
+
+To re-run both tutorials and regenerate the outputs (requires `MAPBOX_TOKEN` in `~/.Renviron`): `bash _build/build.sh`.
+
+## Keep your token private
+
+Never commit your token to GitHub. Store it in `.Renviron` (R) or an environment variable (Python), as shown in the tutorials.

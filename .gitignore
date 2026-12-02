@@ -89,3 +89,38 @@ password.*
 passwords.*
 password/
 passwords/
+
+#######################
+# mapbox-training
+#
+# Tutorials: the rendered markdown (.md) and its figures must be committed
+# so the tutorials display correctly on GitHub.
+!/R/*.Rmd
+!/R/*.md
+!/R/figures/
+!/R/figures/*.png
+!/R/figures/*.svg
+!/R/figures/*.jpg
+!/python/*.md
+!/python/figures/
+!/python/figures/*.png
+!/python/figures/*.svg
+!/python/figures/*.jpg
+
+# Build scripts (re-run the tutorials and render the outputs)
+!/_build/*.sh
+!/_build/*.py
+!/_build/*.R
+
+# Not needed on GitHub: build logs, slide-only figures & data, system files
+_build/*_log.txt
+_build/slide_figures/
+__pycache__/
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+
+# Never commit environment files with tokens
+.Renviron
+.env
